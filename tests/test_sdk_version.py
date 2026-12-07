@@ -4,13 +4,13 @@ import re
 import governance_commons
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = "0.2.0"
+EXPECTED = "0.2.1"
 
 
-def test_python_sdk_version_is_0_2_0() -> None:
+def test_python_sdk_version_is_0_2_1() -> None:
     assert governance_commons.__version__ == EXPECTED
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert re.search(r'^version\s*=\s*"0\.2\.0"\s*$', pyproject, re.MULTILINE)
+    assert re.search(r'^version\s*=\s*"0\.2\.1"\s*$', pyproject, re.MULTILINE)
 
 
 def test_python_sdk_0_2_exports_current_public_surfaces() -> None:
@@ -27,7 +27,7 @@ def test_python_sdk_0_2_exports_current_public_surfaces() -> None:
 
 def test_sdk_0_2_does_not_claim_typescript_contract_parity() -> None:
     package = (ROOT / "package.json").read_text(encoding="utf-8")
-    assert '"version": "0.2.0"' in package
+    assert '"version": "0.2.1"' in package
     assert '"./ons"' in package
     assert '"./report"' in package
     assert '"./capabilities"' not in package

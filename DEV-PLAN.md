@@ -186,3 +186,8 @@ invalid fixture. Direct CLI acceptance tests cover the same success and failure
 paths. The existing 3-OS by 3-Python fresh-checkout workflow therefore provides
 candidate-wheel evidence for both ONS and Dossier after the change reaches
 `main`; it does not retroactively add Dossier support to published Python 0.2.0.
+## 2026-12-06 — ONS-014 SDK 0.2.1 candidate
+
+ONS specification v1.4.0 is adopted from the independent repository's post-v1.3.0 additions. SDK Python and TypeScript implementations now cover all 13 canonical casing domains and report the same specification version. `tests/ons_cross_repo.py` verifies domain, pattern, rule-name, and example parity against an explicitly supplied ONS checkout after the npm build. Python/npm 0.2.1 remain candidates until package and hosted checks pass; no external registry publication is implied. Existing SDK 0.2.0 release records remain historical.
+
+Source pin for this candidate: `jj-ervin/ons` commit `6c6584c6504d209d17dfd021a84f8376979a81b2`, `ons.yaml` SHA-256 `98b308dc77d907b5f7c40ea0bb5f46dbaa6a384e7631e7c0850a8a0e6bf72e8b`. Cross-repository parity must use that exact specification content.

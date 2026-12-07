@@ -2,12 +2,12 @@
  * ONS (Ontic Namespace Structure) — TypeScript reference implementation.
  *
  * Validates names against the casing rules, separator grammar, governance ID grammar,
- * and cluster registration protocol defined in ONS v1.4.0.
+ * and governance ID syntax defined in the independent ONS v1.4.0 specification.
  *
  * This module has zero runtime dependencies. All patterns are derived directly from
  * the canonical ONS specification (ons/ons.yaml) and are versioned with this package.
  *
- * @see https://governancecommons.org/ons
+ * @see https://github.com/jj-ervin/ons
  * @spec ONS v1.4.0
  */
 
@@ -39,7 +39,8 @@ export const SEPARATORS: readonly SeparatorRule[] = [
 export type CasingDomain =
   | "python_identifier" | "python_class" | "python_constant" | "css_custom_property"
   | "governance_id" | "governance_cluster" | "python_filename" | "governance_filename"
-  | "ts_js_filename" | "directory_name" | "qualification_authority" | "qualification_metadata";
+  | "ts_js_filename" | "directory_name" | "qualification_authority" | "qualification_metadata"
+  | "portfolio_doc_name";
 
 export interface CasingRule {
   readonly domain: CasingDomain;
@@ -61,6 +62,7 @@ export const CASING_RULES: readonly CasingRule[] = [
   { domain: "directory_name", rule: "lowercase-kebab", pattern: /^[a-z0-9][a-z0-9-]*$/, description: "Lowercase kebab-case directory names." },
   { domain: "qualification_authority", rule: "UPPER:integer", pattern: /^[A-Z]{1,6}:[0-9]+$/, description: "Authority level qualifications (e.g. AL:2)." },
   { domain: "qualification_metadata", rule: "lower:lower", pattern: /^[a-z][a-z0-9.]*:[a-z0-9._-]+$/, description: "Metadata key-value qualifications (e.g. env:production)." },
+  { domain: "portfolio_doc_name", rule: "DEV-UPPER-KEBAB", pattern: /^DEV-[A-Z]+(?:-[A-Z]+)*$/, description: "Portfolio planning document type (e.g. DEV-PATH)." },
 ] as const;
 
 const CLUSTER_PATTERN = /^[A-Z]{2,6}$/;
@@ -112,4 +114,4 @@ export function getCasingRule(domain: CasingDomain): CasingRule | undefined {
 export function listDomains(): readonly CasingDomain[] { return CASING_RULES.map((r) => r.domain); }
 
 export const ONS_SPEC_VERSION = "1.4.0" as const;
-export const PACKAGE_VERSION = "0.2.0" as const;
+export const PACKAGE_VERSION = "0.2.1" as const;

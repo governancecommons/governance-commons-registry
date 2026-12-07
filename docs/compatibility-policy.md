@@ -13,11 +13,11 @@ The current repository declares these versions:
 
 | Surface | Current specification | Python SDK | npm SDK |
 | --- | --- | --- | --- |
-| ONS | 1.4.0 | 0.2.0 | 0.1.1 |
-| Capability Contract | 0.1 | 0.2.0 | 0.1.1 |
-| Agent Dossier instance | 1.4.0 | 0.2.0 | 0.1.1 |
-| Governance Record | 1.0.0 | 0.2.0 | 0.1.1 |
-| ConformanceReport | 1.0.0 | 0.2.0 | 0.1.1 |
+| ONS | 1.4.0 | 0.2.1 candidate | 0.2.1 candidate |
+| Capability Contract | 0.1 | 0.2.1 candidate | not implemented |
+| Agent Dossier instance | 1.4.0 | 0.2.1 candidate | not implemented |
+| Governance Record | 1.0.0 | 0.2.1 candidate | not implemented |
+| ConformanceReport | 1.0.0 | 0.2.1 candidate | 0.2.1 candidate |
 
 These numbers are deliberately not coupled. An SDK/package release number does
 **not** imply a specification version. Compatibility is determined by the

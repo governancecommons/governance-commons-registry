@@ -4,16 +4,16 @@
 machine-checkable naming rules, capability-contract discovery, governance-record
 validation, conformance reporting, and specification compatibility utilities.
 
-## SDK 0.2.0
+## SDK 0.2.1 candidate
 
 The current Python and npm package line is **0.2.0**. The two language surfaces
 are intentionally not identical:
 
-- **Python 0.2.0** provides ONS v1.4.0, Capability Contract v0.1, Agent Dossier
+- **Python 0.2.1** provides ONS v1.4.0 casing and governance ID syntax checks, Capability Contract v0.1, Agent Dossier
   v1.4.0 structural validation, Governance Record v1.0.0 validation, shared
   ConformanceReport v1.0.0, compatibility classification, and the
   `gc-validate`, `gc-report`, and `gc-discover` CLIs.
-- **npm 0.2.0** retains the ONS/report-focused TypeScript/JavaScript surface:
+- **npm 0.2.1** retains the ONS/report-focused TypeScript/JavaScript surface:
   root exports plus `./ons` and `./report`, with `gc-validate` and `gc-report`
   CLI commands.
 
@@ -78,8 +78,8 @@ gc-validate --spec governance-record governance-record.json
 
 ## Packages
 
-- Python package: `governance-commons` 0.2.0 — `gc-validate`, `gc-report`, `gc-discover`
-- npm package: `governance-commons` 0.2.0 — `gc-validate`, `gc-report`
+- Python package: `governance-commons` 0.2.1 candidate — `gc-validate`, `gc-report`, `gc-discover`
+- npm package: `governance-commons` 0.2.1 candidate — `gc-validate`, `gc-report`
 
 SDK/package versions are independent of Governance Commons specification
 versions. See `docs/compatibility-policy.md` for the explicit compatibility

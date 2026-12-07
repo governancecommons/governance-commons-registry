@@ -22,7 +22,7 @@ existing release inputs, not reimplemented here.
 
 The package exposes:
 
-- ONS v1.4.0 validation and grammar utilities
+- ONS v1.4.0 casing and governance ID syntax checks and grammar utilities
 - ConformanceReport v1.0.0 types/building
 - Capability Contract v0.1 validation and discovery
 - Agent Dossier v1.4.0 structural validation

@@ -25,6 +25,7 @@ _ONS_RULE_IDS: dict[str, tuple[str, str]] = {
     "directory_name": ("ONS-CASING-010", "Directory names must be lowercase-kebab"),
     "qualification_authority": ("ONS-CASING-011", "Authority qualifications must be UPPER:integer"),
     "qualification_metadata": ("ONS-CASING-012", "Metadata qualifications must be lower:lower"),
+    "portfolio_doc_name": ("ONS-CASING-013", "Portfolio document types must be DEV-UPPER-KEBAB"),
 }
 
 
