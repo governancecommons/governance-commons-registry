@@ -30,7 +30,7 @@ jobs:
           python -m pytest -q
       - name: Validate release metadata
         shell: bash
-        run: SDK_VERSION="0.2.0" python tests/release_acceptance.py
+        run: python tests/release_acceptance.py
       - name: Build clean artifacts
         run: python -m build --sdist --wheel
       - name: Install built wheel and smoke-test console scripts
@@ -56,12 +56,12 @@ jobs:
       - name: Verify package metadata
         shell: bash
         run: |
-          test "$(node -p "require('./package.json').version")" = "0.2.0"
-          test "$(node -p "require('./package-lock.json').version")" = "0.2.0"
+          test "$(node -p "require('./package.json').version")" = "$(node -p "require('./package-lock.json').version")"
       - name: Pack and install registry-shaped artifact
+        shell: bash
         run: |
           node -e "require('node:fs').mkdirSync('artifacts', { recursive: true })"
           npm pack --pack-destination artifacts
-          npm install --global ./artifacts/governance-commons-0.2.0.tgz
+          npm install --global "./artifacts/governance-commons-$(node -p "require('./package.json').version").tgz"
       - name: Smoke-test installed console scripts
         run: node tests/clean-install-smoke.mjs
