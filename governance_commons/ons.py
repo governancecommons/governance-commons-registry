@@ -2,12 +2,12 @@
 ONS (Ontic Namespace Structure) — Python reference implementation.
 
 Validates names against the casing rules, separator grammar, governance ID grammar,
-and cluster registration protocol defined in ONS v1.4.0.
+and governance ID syntax defined in the independent ONS v1.4.0 specification.
 
 This module has zero runtime dependencies. All patterns are derived directly from
 the canonical ONS specification (ons/ons.yaml) and are versioned with this package.
 
-Spec: ONS v1.4.0  |  https://governancecommons.org/ons
+Spec: ONS v1.4.0  |  https://github.com/jj-ervin/ons
 """
 
 from __future__ import annotations
@@ -60,6 +60,7 @@ CasingDomain = Literal[
     "directory_name",
     "qualification_authority",
     "qualification_metadata",
+    "portfolio_doc_name",
 ]
 
 
@@ -143,6 +144,12 @@ CASING_RULES: tuple[CasingRule, ...] = (
         rule="lower:lower",
         pattern=re.compile(r"^[a-z][a-z0-9.]*:[a-z0-9._-]+$"),
         description="Metadata key-value qualifications (e.g. env:production).",
+    ),
+    CasingRule(
+        domain="portfolio_doc_name",
+        rule="DEV-UPPER-KEBAB",
+        pattern=re.compile(r"^DEV-[A-Z]+(?:-[A-Z]+)*$"),
+        description="Portfolio planning document type (e.g. DEV-PATH).",
     ),
 )
 

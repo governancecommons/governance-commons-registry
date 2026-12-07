@@ -67,3 +67,7 @@ GC-SDK.03 does not:
 
 A release remains an explicit repository/release decision after the release
 workflows and package artifacts have passed their gates.
+
+## ONS-014 follow-up — SDK 0.2.1 candidate
+
+This original SDK 0.2.0 release plan remains historical. The ONS-014 downstream reconciliation prepares Python and npm package 0.2.1 with all 13 casing domains from the independent ONS v1.4.0 specification. Verify full tests, cross-repository parity, clean artifacts, and hosted CI before any `sdk-v0.2.1` tag or external registry publication. The ONS source repository owns the normative specification; this SDK owns its packaging and public API.

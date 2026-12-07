@@ -26,7 +26,7 @@ class TestModuleInvariants:
         assert all(p.isdigit() for p in parts)
 
     def test_casing_rules_nonempty(self) -> None:
-        assert len(CASING_RULES) >= 12
+        assert len(CASING_RULES) == 13
 
     def test_separators_count(self) -> None:
         assert len(SEPARATORS) == 4
@@ -142,6 +142,14 @@ class TestValidateName:
     @pytest.mark.parametrize("name", ["Env:production", "env_production", "ENV:production"])
     def test_invalid_qualification_metadata(self, name: str) -> None:
         assert not validate_name("qualification_metadata", name).valid
+
+    @pytest.mark.parametrize("name", ["DEV-PATH", "DEV-PLAN", "DEV-RELEASE", "DEV-TRACKS"])
+    def test_valid_portfolio_doc_name(self, name: str) -> None:
+        assert validate_name("portfolio_doc_name", name).valid
+
+    @pytest.mark.parametrize("name", ["dev-path", "DEV_PATH", "Dev-Path"])
+    def test_invalid_portfolio_doc_name(self, name: str) -> None:
+        assert not validate_name("portfolio_doc_name", name).valid
 
     def test_unknown_domain_returns_invalid(self) -> None:
         result = validate_name("nonexistent_domain", "anything")

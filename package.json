@@ -1,6 +1,6 @@
 {
   "name": "governance-commons",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Governance Commons reference implementation — ONS validation, capability contracts, governance records, conformance reporting, and compatibility utilities for adopters.",
   "keywords": ["governance", "naming", "ons", "ontic-namespace-structure", "schema", "validation", "agent", "capability", "governance-record"],
   "license": "MIT",

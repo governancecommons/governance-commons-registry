@@ -28,6 +28,7 @@ const ONS_RULE_IDS: Record<string, [string, string]> = {
   directory_name:          ["ONS-CASING-010", "Directory names must be lowercase-kebab"],
   qualification_authority: ["ONS-CASING-011", "Authority qualifications must be UPPER:integer (e.g. AL:2)"],
   qualification_metadata:  ["ONS-CASING-012", "Metadata qualifications must be lower:lower (e.g. env:production)"],
+  portfolio_doc_name:      ["ONS-CASING-013", "Portfolio document types must be DEV-UPPER-KEBAB"],
 };
 
 const { values, positionals } = parseArgs({

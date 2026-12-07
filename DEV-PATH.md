@@ -112,3 +112,7 @@ duplicating any contract schema.
 ## 2026-10-05 — SDK working-tree reconciliation
 
 Local main was fast-forwarded to remote commit 027562774d80470ec0e53a324565f914873bbe0e (coordinated Python/npm 0.2.0). The earlier unpublished TypeScript parity and version draft is preserved byte-for-byte in ignored `.reconciliation/local-parity-draft/` and the external reconciliation evidence archive, including its staged patch. It is not part of the current API or release claim. Python/npm surfaces remain intentionally different as documented by upstream. TypeScript parity remains a separately scoped future decision. No package was published and no new version was declared.
+
+## 2026-12-06 — ONS-014 downstream contract reconciliation
+
+The independent `jj-ervin/ons` repository is the normative specification source. SDK 0.2.1 adds the missing `portfolio_doc_name` casing domain and its CLI rule mapping while retaining the existing Python and TypeScript public APIs. Both implementations are checked against an explicit independent ONS checkout; neither SDK implementation owns or extends the ONS grammar. `ONS_SPEC_VERSION` identifies the canonical specification, while the Python/npm SDK package version identifies this implementation release. Full cluster registration and global collision authority are outside the SDK's syntax checks.

@@ -35,10 +35,17 @@ await writeFile(malformed, JSON.stringify({ not_checks: [] }));
 const pass = await runNode(validate, ["--spec", "ons", "--output", "json", valid]);
 assert.equal(pass.code, 0);
 const passReport = JSON.parse(pass.stdout);
+assert.equal(passReport.spec_version, "1.4.0");
 assert.equal(passReport.gc_report_version, "1.0.0");
 assert.equal(passReport.conformant, true);
 assert.equal(passReport.summary.passed, 1);
 assert.equal(passReport.summary.failed, 0);
+
+const portfolio = join(temp, "portfolio.json");
+await writeFile(portfolio, JSON.stringify({ checks: [{ domain: "portfolio_doc_name", name: "DEV-PATH" }] }));
+const portfolioResult = await runNode(validate, ["--spec", "ons", "--output", "json", portfolio]);
+assert.equal(portfolioResult.code, 0);
+assert.equal(JSON.parse(portfolioResult.stdout).rules[0].rule_id, "ONS-CASING-013");
 
 const fail = await runNode(validate, ["--spec", "ons", "--output", "json", invalid]);
 assert.equal(fail.code, 1);
