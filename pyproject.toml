@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "governance-commons"
 version = "0.2.1"
-description = "Governance Commons reference implementation for ONS and capability-contract validation."
+description = "Validation and reporting SDK for independently versioned governance protocols."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "jj-ervin" }]

@@ -1,8 +1,10 @@
-# governance-commons
+# Validation and Reporting SDK
 
-**Alpha.** Reference implementation of Governance Commons standards:
-machine-checkable naming rules, capability-contract discovery, governance-record
-validation, conformance reporting, and specification compatibility utilities.
+**Alpha.** Implementation of independently versioned naming rules,
+capability-contract discovery, governance-record validation, conformance
+reporting, and compatibility utilities. The Python and npm distributions still
+use the historical `governance-commons` package name for compatibility; this
+does not make the SDK or the protocols it validates Governance Commons products.
 
 ## SDK 0.2.1 candidate
 
@@ -81,8 +83,8 @@ gc-validate --spec governance-record governance-record.json
 - Python package: `governance-commons` 0.2.1 candidate — `gc-validate`, `gc-report`, `gc-discover`
 - npm package: `governance-commons` 0.2.1 candidate — `gc-validate`, `gc-report`
 
-SDK/package versions are independent of Governance Commons specification
-versions. See `docs/compatibility-policy.md` for the explicit compatibility
+SDK/package versions are independent of the specifications they validate.
+See `docs/compatibility-policy.md` for the explicit compatibility
 rules; compatibility never implies silent schema fallback.
 
 ## Development

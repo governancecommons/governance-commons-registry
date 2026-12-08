@@ -1,7 +1,7 @@
 {
   "name": "governance-commons",
   "version": "0.2.1",
-  "description": "Governance Commons reference implementation — ONS validation, capability contracts, governance records, conformance reporting, and compatibility utilities for adopters.",
+  "description": "Validation and reporting SDK for independently versioned governance protocols and compatibility contracts.",
   "keywords": ["governance", "naming", "ons", "ontic-namespace-structure", "schema", "validation", "agent", "capability", "governance-record"],
   "license": "MIT",
   "author": "jj-ervin",
