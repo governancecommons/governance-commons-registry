@@ -36,8 +36,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/governancecommons/governance-commons-registry"
-Repository = "https://github.com/governancecommons/governance-commons-registry"
+Homepage = "https://github.com/jj-ervin/validation-reporting-sdk"
+Repository = "https://github.com/jj-ervin/validation-reporting-sdk"
 
 [project.scripts]
 gc-validate = "governance_commons.cli:validate_cmd"
